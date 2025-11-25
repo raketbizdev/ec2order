@@ -1,0 +1,160 @@
+<%= form_with model: restaurant, class: "space-y-10", local: true, data: { turbo: false } do |f| %>
+
+  <% if restaurant.errors.any? %>
+    <div class="ui-error-box">
+      <div class="ui-error-box-title">
+        <%= pluralize(restaurant.errors.count, "error") %> prevented saving:
+      </div>
+      <ul class="list-disc pl-5 space-y-1">
+        <% restaurant.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- ───────────────────────────────────────────── -->
+  <!-- BRANDING SECTION -->
+  <!-- ───────────────────────────────────────────── -->
+  <div class="space-y-6">
+    <div class="ui-section-header">
+      <h2 class="ui-section-title">Branding</h2>
+      <p class="ui-section-desc">
+        Your restaurant’s identity: banner and logo.
+      </p>
+    </div>
+
+    <!-- Banner uploader -->
+    <div class="space-y-3">
+      <label class="ui-label">Banner image</label>
+      <p class="ui-hint">
+        Large cover image across the top of your profile. Recommended 1600×400.
+      </p>
+
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <!-- Preview / placeholder -->
+        <div class="w-full sm:w-auto flex-1">
+          <div class="relative rounded-lg overflow-hidden border border-dashed border-[var(--border-default)] bg-[var(--bg-surface-alt)] aspect-[16/4] max-h-40 flex items-center justify-center text-[12px] text-secondary">
+            <% if restaurant.banner.attached? %>
+              <%= image_tag restaurant.banner,
+                    class: "absolute inset-0 h-full w-full object-cover" %>
+            <% else %>
+              <div class="text-center leading-snug px-4">
+                <div class="font-medium text-primary text-[13px] mb-1">No banner uploaded</div>
+                <div class="text-secondary text-[11px]">
+                  This will be your hero background.
+                </div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- File input action -->
+        <div class="sm:w-48 flex flex-col gap-2">
+          <%= f.file_field :banner,
+                accept: "image/*",
+                class: "ui-btn-upload" %>
+          <p class="ui-hint text-[11px]">
+            PNG or JPG. Wide and horizontal works best.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logo uploader -->
+    <div class="space-y-3">
+      <label class="ui-label">Logo</label>
+      <p class="ui-hint">
+        This appears next to your name and in menus.
+      </p>
+
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <!-- Preview / placeholder -->
+        <div class="sm:w-auto">
+          <div class="relative h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden border border-dashed border-[var(--border-default)] bg-[var(--bg-surface-alt)] flex items-center justify-center text-[11px] text-secondary text-center leading-tight">
+            <% if restaurant.logo.attached? %>
+              <%= image_tag restaurant.logo,
+                    class: "absolute inset-0 h-full w-full object-cover rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)]" %>
+            <% else %>
+              <div class="px-2">
+                <div class="text-primary font-medium text-[12px] mb-1">No logo</div>
+                <div class="text-secondary text-[10px] leading-snug">Square image. We'll crop it round.</div>
+              </div>
+            <% end %>
+          </div>
+        </div>
+
+        <!-- File input action -->
+        <div class="flex-1 sm:max-w-[12rem] flex flex-col gap-2">
+          <%= f.file_field :logo,
+                accept: "image/*",
+                class: "ui-btn-upload" %>
+          <p class="ui-hint text-[11px]">
+            SVG, PNG, JPG. Try 512×512.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────────── -->
+  <!-- RESTAURANT INFO SECTION -->
+  <!-- ───────────────────────────────────────────── -->
+  <div class="space-y-6">
+    <div class="ui-section-header">
+      <h2 class="ui-section-title">Restaurant Info</h2>
+      <p class="ui-section-desc">
+        Basic details customers will see.
+      </p>
+    </div>
+
+    <!-- Row: Name + Status -->
+    <div class="ui-form-grid-2">
+      <div>
+        <label class="ui-label">Restaurant Name</label>
+        <%= f.text_field :name,
+          class: "ui-input",
+          placeholder: "Lola's BBQ" %>
+        <p class="ui-hint">This is shown to customers.</p>
+      </div>
+
+      <div>
+        <label class="ui-label">Status</label>
+        <%= f.select :status,
+          Restaurant.status_options,
+          {},
+          class: "ui-select ui-input" %>
+        <p class="ui-hint">Control if guests can order.</p>
+      </div>
+    </div>
+
+    <!-- Contact Number -->
+    <div>
+      <label class="ui-label">Contact Number</label>
+      <%= f.text_field :phone,
+        class: "ui-input",
+        placeholder: "(555) 123-4567" %>
+    </div>
+
+    <!-- Description -->
+    <div>
+      <label class="ui-label">Description</label>
+      <%= f.text_area :description,
+        rows: 4,
+        class: "ui-textarea ui-input",
+        placeholder: "Small-batch ramen, rich tonkotsu broth, heritage pork, 12hr eggs." %>
+      <p class="ui-hint">Short pitch. Used in menus / landing.</p>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────────────── -->
+  <!-- SUBMIT -->
+  <!-- ───────────────────────────────────────────── -->
+  <div class="ui-form-footer">
+    <%= f.submit(
+          restaurant.persisted? ? "Save changes" : "Create restaurant",
+          class: "ui-btn-primary"
+        ) %>
+  </div>
+
+<% end %>

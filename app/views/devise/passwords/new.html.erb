@@ -1,0 +1,50 @@
+<% form_block = capture do %>
+  <%= form_for(resource,
+               as: resource_name,
+               url: password_path(resource_name),
+               html: {
+                 method: :post,
+                 class: "space-y-5",
+                 data: { turbo: false } # disable Turbo weirdness on Devise posts
+               }) do |f| %>
+
+    <!-- Error messages (Devise built-in partial) -->
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-sm font-medium text-stone-700">
+        Email
+      </label>
+      <div class="mt-1">
+        <%= f.email_field :email,
+          autofocus: true,
+          autocomplete: "email",
+          class: "block w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-stone-800 placeholder-stone-400 shadow-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-400/40 outline-none",
+          placeholder: "you@yourrestaurant.com" %>
+      </div>
+      <p class="mt-1 text-[10px] text-stone-500">
+        We’ll send you a reset link if that email exists in our system.
+      </p>
+    </div>
+
+    <!-- Submit -->
+    <div>
+      <%= f.submit "Email me reset instructions",
+        class: "w-full rounded-xl bg-orange-500 px-4 py-2.5 text-white font-semibold shadow-md shadow-orange-500/30 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-400/50 active:bg-orange-700 transition" %>
+    </div>
+
+  <% end %>
+<% end %>
+
+<% alt_link_block = capture do %>
+  <%= link_to "Back to sign in",
+    new_session_path(resource_name),
+    class: "font-semibold text-orange-600 hover:text-orange-700 underline underline-offset-2" %>
+<% end %>
+
+<%= render "devise/shared/auth_card",
+  title:    "Forgot your password?",
+  subtitle: "No worries. We’ll send you a secure link to create a new one.",
+  form_block: form_block,
+  alt_link_block: alt_link_block %>

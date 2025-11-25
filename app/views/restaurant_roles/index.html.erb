@@ -1,0 +1,42 @@
+<%# app/views/restaurant_roles/index.html.erb %>
+<h1 class="text-xl font-semibold mb-4">Roles for <%= @current_restaurant.name %></h1>
+
+<section class="mb-8 p-4 border rounded-xl">
+  <h2 class="font-semibold mb-3">Create / Edit Role</h2>
+  <%= form_with url: restaurant_roles_path(@current_restaurant), method: :post, local: true, class: "space-y-4" do %>
+    <div>
+      <label class="ui-label">Role name</label>
+      <input name="role[name]" class="ui-input" placeholder="cashier, kitchen, supervisor">
+    </div>
+    <div>
+      <div class="ui-label mb-1">Permissions</div>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+        <% @permissions.each do |perm| %>
+          <label class="inline-flex items-center gap-2">
+            <input type="checkbox" name="permission_keys[]" value="<%= perm.key %>">
+            <span><%= perm.key %></span>
+          </label>
+        <% end %>
+      </div>
+    </div>
+    <button class="ui-btn-primary">Save Role</button>
+  <% end %>
+</section>
+
+<table class="min-w-full text-sm">
+  <thead><tr class="border-b"><th class="py-2 text-left">Role</th><th class="py-2">Permissions</th><th></th></tr></thead>
+  <tbody>
+    <% @roles.each do |role| %>
+      <tr class="border-b align-top">
+        <td class="py-2"><span class="capitalize font-medium"><%= role.name %></span></td>
+        <td class="py-2">
+          <%= role.permissions.order(:key).pluck(:key).join(", ").presence || "—" %>
+        </td>
+        <td class="py-2 text-right">
+          <%= button_to "Delete", restaurant_role_path(@current_restaurant, role), method: :delete, class: "ui-link text-red-600",
+                        data: { turbo_confirm: "Delete role #{role.name}?" } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>

@@ -1,0 +1,305 @@
+<aside
+  class="
+    fixed inset-y-0 left-0 z-40 w-64
+    -translate-x-full
+    bg-[#0f172a] text-slate-100 shadow-xl ring-1 ring-black/20
+    flex flex-col overflow-y-auto
+    transition-transform duration-200 ease-in-out
+    data-[open=true]:translate-x-0
+    lg:static lg:translate-x-0 lg:shadow-none lg:ring-0 lg:w-64 lg:flex-shrink-0 lg:flex
+  "
+  data-dashboard-target="sidebar"
+  data-open="false"
+>
+  <!-- Brand / Restaurant info -->
+  <div class="flex items-start gap-3 px-4 py-4">
+    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white font-semibold text-sm">
+      EC2
+    </div>
+
+    <div class="text-left leading-tight">
+      <p class="text-sm font-semibold text-slate-50">
+        <%= current_restaurant&.name || "Your Restaurant" %>
+      </p>
+      <p class="text-[11px] text-slate-400">
+        <%= dashboard_role_label %>
+      </p>
+    </div>
+
+    <!-- Close (mobile) -->
+    <button
+      type="button"
+      class="ml-auto inline-flex items-center rounded-md p-2 text-slate-400 hover:text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500 lg:hidden"
+      data-action="click->dashboard#toggleSidebar"
+      aria-label="Close sidebar"
+    >
+      <span class="material-symbols-rounded text-[20px] leading-none">close</span>
+    </button>
+  </div>
+
+  <!-- Nav -->
+  <nav class="flex-1 px-4 py-2 text-sm">
+    <ul class="space-y-1">
+      <!-- Dashboard -->
+      <li>
+        <%= link_to "#",
+          class: "flex items-center gap-3 rounded-lg bg-slate-800/60 px-3 py-2 font-medium text-slate-100 ring-1 ring-white/10 hover:bg-slate-700/60 hover:ring-white/20" do %>
+          <span class="material-symbols-rounded text-slate-100 text-[20px] leading-none">home</span>
+          <span>Dashboard</span>
+        <% end %>
+      </li>
+    </ul>
+
+    <!-- Restaurant Setup -->
+    <div class="mt-6">
+      <p class="text-[11px] uppercase tracking-wide text-slate-500 font-medium mb-2">Restaurant Setup</p>
+
+      <ul class="space-y-1">
+        <!-- Restaurant -->
+        <li>
+          <%= link_to restaurants_path,
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">storefront</span>
+            <span>Restaurant</span>
+          <% end %>
+        </li>
+
+        <!-- Locations -->
+  <!-- Locations -->
+  <li>
+    <% if current_restaurant %>
+      <%= link_to restaurant_locations_path(current_restaurant),
+        class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
+                text-slate-300 hover:bg-white/5 hover:text-white 
+                hover:ring-1 hover:ring-white/10" do %>
+        <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
+          location_on
+        </span>
+        <span>Locations</span>
+      <% end %>
+    <% else %>
+      <%= link_to restaurants_path,
+        class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
+                text-slate-300 hover:bg-white/5 hover:text-white 
+                hover:ring-1 hover:ring-white/10",
+        title: "Select a restaurant first" do %>
+        <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">location_on</span>
+        <span>Locations</span>
+      <% end %>
+    <% end %>
+  </li>
+  <!-- Tables -->
+  <!-- Tables -->
+<li>
+  <% if current_restaurant %>
+    <%= link_to restaurant_tables_path(current_restaurant),
+      class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
+              text-slate-300 hover:bg-white/5 hover:text-white 
+              hover:ring-1 hover:ring-white/10" do %>
+      <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
+        table_restaurant
+      </span>
+      <span>Tables</span>
+    <% end %>
+  <% else %>
+    <%= link_to restaurants_path,
+      class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
+              text-slate-300 hover:bg-white/5 hover:text-white 
+              hover:ring-1 hover:ring-white/10",
+      title: "Select a restaurant first" do %>
+      <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
+        table_restaurant
+      </span>
+      <span>Tables</span>
+    <% end %>
+  <% end %>
+</li>
+
+      </ul>
+    </div>
+
+    <!-- Menu & Orders -->
+    <div class="mt-6">
+      <p class="text-[11px] uppercase tracking-wide text-slate-500 font-medium mb-2">Menu &amp; Orders</p>
+
+      <ul class="space-y-1">
+        <!-- Menu -->
+        <li>
+          <%= link_to restaurant_menus_path(@current_restaurant),
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">restaurant_menu</span>
+            <span>Menu</span>
+          <% end %>
+        </li>
+
+
+        <!-- Menu Items -->
+        <li>
+          <%= link_to restaurant_menu_items_path(@current_restaurant),
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">fastfood</span>
+            <span>Menu Items</span>
+          <% end %>
+        </li>
+
+        <!-- Orders -->
+        <li>
+          <%= link_to "#",
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">receipt_long</span>
+            <span>Orders</span>
+          <% end %>
+        </li>
+
+        <!-- Order Items -->
+        <li>
+          <%= link_to "#",
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">list_alt</span>
+            <span>Order Items</span>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Money -->
+    <div class="mt-6">
+      <p class="text-[11px] uppercase tracking-wide text-slate-500 font-medium mb-2">Money</p>
+
+      <ul class="space-y-1">
+        <!-- Payments -->
+        <li>
+          <%= link_to "#",
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">payments</span>
+            <span>Payments</span>
+          <% end %>
+        </li>
+
+        <!-- Top Ups -->
+        <li>
+          <%= link_to "#",
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">account_balance_wallet</span>
+            <span>Top Ups</span>
+          <% end %>
+        </li>
+
+        <!-- Vouchers -->
+        <li>
+          <%= link_to "#",
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">local_offer</span>
+            <span>Vouchers</span>
+          <% end %>
+        </li>
+
+        <!-- Payouts to Restaurant -->
+        <li>
+          <%= link_to "#",
+            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">request_quote</span>
+            <span>Restaurant Payouts</span>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Access & Security -->
+    <div class="mt-6">
+      <p class="text-[11px] uppercase tracking-wide text-slate-500 font-medium mb-2">Access &amp; Security</p>
+
+      <ul class="space-y-1">
+        <!-- Staff -->
+        <li>
+          <% if current_restaurant %>
+            <%= link_to restaurant_staffs_path(current_restaurant),
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+              <span class="material-symbols-rounded text-[20px] leading-none">group</span>
+              <span>Staff</span>
+            <% end %>
+          <% else %>
+            <%= link_to restaurants_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10",
+              title: "Select a restaurant first" do %>
+              <span class="material-symbols-rounded text-[20px] leading-none">group</span>
+              <span>Staff</span>
+            <% end %>
+          <% end %>
+        </li>
+
+        <!-- Permissions (owner/admin only) -->
+        <li>
+          <% if current_restaurant && (current_user.has_role?(:owner, current_restaurant) || current_user.has_role?(:admin)) %>
+            <%= link_to restaurant_permissions_path(current_restaurant),
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+              <span class="material-symbols-rounded text-[20px] leading-none">key</span>
+              <span>Permissions</span>
+            <% end %>
+          <% else %>
+            <%= link_to restaurants_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10",
+              title: "Owner/Admin & restaurant required" do %>
+              <span class="material-symbols-rounded text-[20px] leading-none">key</span>
+              <span>Permissions</span>
+            <% end %>
+          <% end %>
+        </li>
+
+        <!-- Roles & Permissions (owner/admin only) -->
+        <li>
+          <% if current_restaurant && (current_user.has_role?(:owner, current_restaurant) || current_user.has_role?(:admin)) %>
+            <%= link_to restaurant_roles_path(current_restaurant),
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+              <span class="material-symbols-rounded text-[20px] leading-none">admin_panel_settings</span>
+              <span>Roles &amp; Permissions</span>
+            <% end %>
+          <% else %>
+            <%= link_to restaurants_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10",
+              title: "Owner/Admin & restaurant required" do %>
+              <span class="material-symbols-rounded text-[20px] leading-none">admin_panel_settings</span>
+              <span>Roles &amp; Permissions</span>
+            <% end %>
+          <% end %>
+        </li>
+
+        <!-- Invite Staff -->
+        <li>
+          <% if current_restaurant %>
+            <%= link_to new_restaurant_staff_path(current_restaurant),
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+              <span class="material-symbols-rounded text-[20px] leading-none">person_add</span>
+              <span>Invite Staff</span>
+            <% end %>
+          <% else %>
+            <%= link_to restaurants_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10",
+              title: "Select a restaurant first" do %>
+              <span class="material-symbols-rounded text-[20px] leading-none">person_add</span>
+              <span>Invite Staff</span>
+            <% end %>
+          <% end %>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Bottom actions -->
+  <div class="mt-auto border-t border-white/10 px-4 py-4 text-sm text-slate-300">
+    <div class="space-y-1">
+      <%= link_to "#",
+        class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+        <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">tune</span>
+        <span>Admin Settings</span>
+      <% end %>
+
+      <%= link_to destroy_user_session_path,
+        method: :delete,
+        class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-red-300 hover:bg-red-500/10 hover:text-red-200 hover:ring-1 hover:ring-red-500/30" do %>
+        <span class="material-symbols-rounded text-red-400 text-[20px] leading-none">logout</span>
+        <span>Sign out</span>
+      <% end %>
+    </div>
+  </div>
+</aside>

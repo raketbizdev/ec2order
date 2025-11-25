@@ -1,0 +1,97 @@
+<%= form_with model: staff,
+              url: staff.persisted? ? restaurant_staff_path(current_restaurant, staff)
+                                    : restaurant_staffs_path(current_restaurant),
+              method: staff.persisted? ? :patch : :post,
+              class: "space-y-10",
+              local: true,
+              data: { turbo: false } do |f| %>
+
+  <% if staff.errors.any? %>
+    <div class="ui-error-box">
+      <div class="ui-error-box-title">
+        <%= pluralize(staff.errors.count, "error") %> prevented saving:
+      </div>
+      <ul class="list-disc pl-5 space-y-1">
+        <% staff.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- STAFF INFO -->
+  <div class="space-y-6">
+    <div class="ui-section-header">
+      <h2 class="ui-section-title">Staff Info</h2>
+      <p class="ui-section-desc">
+        Basic details for your team member at <%= current_restaurant.name %>.
+      </p>
+    </div>
+
+    <!-- Row: First/Last Name, now under profile -->
+    <%= f.fields_for :profile do |pf| %>
+      <div class="ui-form-grid-2">
+        <div>
+          <label class="ui-label">First Name</label>
+          <%= pf.text_field :first_name, class: "ui-input", placeholder: "Juan" %>
+        </div>
+
+        <div>
+          <label class="ui-label">Last Name</label>
+          <%= pf.text_field :last_name, class: "ui-input", placeholder: "Dela Cruz" %>
+        </div>
+      </div>
+    <% end %>
+
+    <!-- Email -->
+    <div>
+      <label class="ui-label">Email</label>
+      <%= f.email_field :email, required: true, class: "ui-input", placeholder: "juan@example.com" %>
+      <p class="ui-hint">We’ll use this for login and notifications.</p>
+    </div>
+
+    <% unless staff.persisted? %>
+      <!-- Password (new only) -->
+      <div>
+        <label class="ui-label">Password</label>
+        <%= f.password_field :password,
+              class: "ui-input",
+              placeholder: "Leave blank to auto-generate" %>
+        <p class="ui-hint">If left blank, a secure password will be generated automatically.</p>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- ROLES (SCOPED TO THIS RESTAURANT) -->
+  <div class="space-y-6">
+    <div class="ui-section-header">
+      <h2 class="ui-section-title">Roles</h2>
+      <p class="ui-section-desc">
+        Assign roles for this staff at <%= current_restaurant.name %>.
+      </p>
+    </div>
+
+    <% role_options = %w[staff manager cashier kitchen].freeze %>
+    <% current_roles = staff.roles.where(resource: current_restaurant).pluck(:name) %>
+
+    <div class="flex flex-wrap gap-3">
+      <% role_options.each do |r| %>
+        <label class="inline-flex items-center gap-2 text-sm">
+          <input type="checkbox"
+                 name="role_names[]"
+                 value="<%= r %>"
+                 <%= "checked" if current_roles.include?(r) %>
+                 class="rounded border-[var(--border-default)] text-indigo-600 focus:ring-indigo-500">
+          <span><%= r.titleize %></span>
+        </label>
+      <% end %>
+    </div>
+    <p class="ui-hint">
+      Owners cannot assign global roles (Admin or Owner) from here. These roles are <em>scoped</em> to this restaurant.
+    </p>
+  </div>
+
+  <div class="ui-form-footer">
+    <%= f.submit(staff.persisted? ? "Save changes" : "Invite Staff", class: "ui-btn-primary") %>
+  </div>
+<% end %>

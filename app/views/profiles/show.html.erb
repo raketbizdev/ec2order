@@ -1,0 +1,75 @@
+<!-- app/views/profiles/show.html.erb -->
+<div class="theme-light max-w-4xl mx-auto p-6 space-y-8">
+  <!-- Page header -->
+  <header class="flex items-center justify-between">
+    <div>
+      <h1 class="text-primary text-xl font-semibold leading-tight mb-1">My Profile</h1>
+      <p class="text-secondary text-sm leading-relaxed">Manage your personal details.</p>
+    </div>
+    <%= link_to "Edit", edit_profile_path, class: "ui-btn-primary" %>
+  </header>
+
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <!-- Avatar / identity -->
+    <section class="ui-card">
+      <h2 class="ui-hdr mb-4">Avatar</h2>
+
+      <div class="flex items-center gap-4">
+        <% if Profile.reflect_on_all_attachments.map(&:name).include?(:avatar) && @profile.avatar.attached? %>
+          <%= image_tag @profile.avatar,
+                class: "h-24 w-24 rounded-full object-cover ring-2 ring-slate-200" %>
+        <% else %>
+          <div class="h-24 w-24 rounded-full bg-[var(--bg-surface-alt)] flex items-center justify-center text-secondary ring-2 ring-[var(--border-default)]">
+            <span class="text-xl">
+              <%= (@profile.first_name.presence || current_user.email)[0].to_s.upcase %>
+            </span>
+          </div>
+        <% end %>
+
+        <div class="text-sm">
+          <p class="font-medium text-slate-800">
+            <%= [@profile.first_name, @profile.last_name].compact.join(" ").presence || "—" %>
+          </p>
+          <p class="text-secondary"><%= current_user.email %></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Details -->
+    <section class="lg:col-span-2 ui-card">
+      <h2 class="ui-hdr mb-4">Details</h2>
+
+      <dl class="divide-y" style="border-color: var(--border-default);">
+        <div class="py-3 grid grid-cols-3 gap-4">
+          <dt class="text-sm text-secondary">First name</dt>
+          <dd class="col-span-2 text-sm font-medium text-slate-800">
+            <%= @profile.first_name.presence || "—" %>
+          </dd>
+        </div>
+
+        <div class="py-3 grid grid-cols-3 gap-4">
+          <dt class="text-sm text-secondary">Last name</dt>
+          <dd class="col-span-2 text-sm font-medium text-slate-800">
+            <%= @profile.last_name.presence || "—" %>
+          </dd>
+        </div>
+
+        <div class="py-3 grid grid-cols-3 gap-4">
+          <dt class="text-sm text-secondary">Phone</dt>
+          <dd class="col-span-2 text-sm font-medium text-slate-800">
+            <%= @profile.phone.presence || "—" %>
+          </dd>
+        </div>
+
+        <% if Profile.column_names.include?("bio") %>
+          <div class="py-3 grid grid-cols-3 gap-4">
+            <dt class="text-sm text-secondary">Bio</dt>
+            <dd class="col-span-2 text-sm text-slate-700">
+              <%= simple_format(@profile.bio.presence || "—") %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </section>
+  </div>
+</div>

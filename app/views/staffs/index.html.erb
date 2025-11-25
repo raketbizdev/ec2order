@@ -1,0 +1,61 @@
+<%# Uses layout "dashboard" via ApplicationController %>
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <h1 class="text-xl font-semibold text-slate-800">
+      Staff — <%= current_restaurant.name %>
+    </h1>
+
+    <%= link_to "Invite Staff",
+      new_restaurant_staff_path(current_restaurant),
+      class: "inline-flex items-center rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white hover:bg-indigo-500" %>
+  </div>
+
+  <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50">
+        <tr>
+          <th class="px-4 py-3 text-left font-medium text-slate-600">Name</th>
+          <th class="px-4 py-3 text-left font-medium text-slate-600">Email</th>
+          <th class="px-4 py-3 text-left font-medium text-slate-600">Roles (this restaurant)</th>
+          <th class="px-4 py-3 text-right font-medium text-slate-600">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        <% @staffs.each do |u| %>
+          <tr>
+            <td class="px-4 py-3">
+              <%= [
+                    u.profile&.first_name,
+                    u.profile&.last_name
+                  ].compact_blank.join(" ").presence || "—" %>
+            </td>
+            <td class="px-4 py-3"><%= u.email %></td>
+            <td class="px-4 py-3">
+              <% roles = u.roles.where(resource: current_restaurant).pluck(:name) %>
+              <% if roles.any? %>
+                <div class="flex flex-wrap gap-1">
+                  <% roles.each do |r| %>
+                    <span class="inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700"><%= r.titleize %></span>
+                  <% end %>
+                </div>
+              <% else %>
+                <span class="text-slate-400">None</span>
+              <% end %>
+            </td>
+            <td class="px-4 py-3 text-right">
+              <%= link_to "Edit",
+                  edit_restaurant_staff_path(current_restaurant, u),
+                  class: "text-indigo-600 hover:text-indigo-500 font-medium" %>
+              <span class="mx-2 text-slate-300">|</span>
+              <%= link_to "Remove",
+                  restaurant_staff_path(current_restaurant, u),
+                  method: :delete,
+                  data: { confirm: "Remove this staff from #{current_restaurant.name}?" },
+                  class: "text-red-600 hover:text-red-500 font-medium" %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

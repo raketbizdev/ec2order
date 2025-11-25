@@ -1,0 +1,225 @@
+<div class="overflow-hidden rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)]">
+
+  <% if @restaurants.any? %>
+
+    <!-- DESKTOP TABLE -->
+    <div class="hidden md:block overflow-x-auto">
+      <!-- header row w/ CTA -->
+      <div class="flex items-center justify-between px-4 py-3 border-b border-[var(--border-default)] bg-[var(--bg-surface-alt)]">
+        <div class="text-[11px] font-medium uppercase tracking-wide text-secondary">
+          <span class="text-tertiary">Restaurants</span>
+          <span class="ml-2 text-secondary">(<%= @restaurants.size %>)</span>
+        </div>
+
+        <%= link_to(
+              new_restaurant_path,
+              class: "inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-[13px] font-medium
+                       bg-[var(--brand-primary)] text-white border border-[var(--border-default)]
+                       hover:bg-[var(--brand-primary-hover)]
+                       focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-app)]"
+            ) do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>New</span>
+        <% end %>
+      </div>
+
+      <table class="min-w-full text-left text-sm text-primary">
+        <thead class="text-[11px] uppercase tracking-wide text-secondary border-b border-[var(--border-default)]">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-medium text-left">Name</th>
+            <th scope="col" class="px-4 py-3 font-medium text-left">Phone</th>
+            <th scope="col" class="px-4 py-3 font-medium text-left">Status</th>
+            <th scope="col" class="px-4 py-3 font-medium text-left whitespace-nowrap">Created</th>
+            <th scope="col" class="px-4 py-3 font-medium text-right">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-[var(--border-default)]">
+          <% @restaurants.each do |restaurant| %>
+            <tr class="hover:bg-[var(--bg-surface-alt)] transition-colors">
+              <!-- NAME + SLUG -->
+              <td class="px-4 py-4 align-top">
+                <div class="flex flex-col">
+                  <%= link_to(
+                        restaurant_path(restaurant),
+                        class: "text-sm font-semibold text-primary hover:text-[var(--brand-primary)] truncate max-w-[220px]"
+                      ) do %>
+                    <%= restaurant.name %>
+                  <% end %>
+
+                  <div class="text-[11px] text-tertiary font-mono mt-0.5 break-all">
+                    /<%= restaurant.slug %>
+                  </div>
+                </div>
+              </td>
+
+              <!-- PHONE -->
+              <td class="px-4 py-4 align-top text-secondary text-sm whitespace-nowrap">
+                <%= restaurant.phone.presence || "—" %>
+              </td>
+
+              <!-- STATUS -->
+              <td class="px-4 py-4 align-top">
+                <span class="<%= status_badge_class(restaurant) %> text-[11px]">
+                  <%= Restaurant::STATUSES[restaurant.status] %>
+                </span>
+              </td>
+
+              <!-- CREATED -->
+              <td class="px-4 py-4 align-top text-tertiary text-xs whitespace-nowrap">
+                <%= restaurant.created_at.strftime("%b %d, %Y") %>
+              </td>
+
+              <!-- ACTIONS -->
+              <td class="px-4 py-4 align-top text-right text-sm whitespace-nowrap">
+                <div class="inline-flex items-center gap-3 text-xs">
+                  <%= link_to(
+                        edit_restaurant_path(restaurant),
+                        class: "font-medium text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)]"
+                      ) do %>
+                    Edit
+                  <% end %>
+
+                  <%= link_to(
+                        restaurant_path(restaurant),
+                        data: { turbo_method: :delete, turbo_confirm: "Delete this restaurant?" },
+                        class: "font-medium text-red-500 hover:text-red-400"
+                      ) do %>
+                    Delete
+                  <% end %>
+                </div>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MOBILE LIST -->
+    <div class="md:hidden divide-y divide-[var(--border-default)]">
+
+      <!-- mobile header / CTA -->
+      <div class="flex items-start justify-between gap-4 px-4 py-4">
+        <div class="flex flex-col">
+          <div class="text-[11px] font-medium uppercase tracking-wide text-secondary">
+            <span class="text-tertiary">Restaurants</span>
+            <span class="ml-1 text-secondary">(<%= @restaurants.size %>)</span>
+          </div>
+          <div class="text-primary text-sm font-semibold">
+            Your Restaurants
+          </div>
+          <div class="text-secondary text-xs">
+            Manage ordering endpoints.
+          </div>
+        </div>
+
+        <%= link_to(
+              new_restaurant_path,
+              class: "inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-[13px] font-medium
+                       bg-[var(--brand-primary)] text-white border border-[var(--border-default)]
+                       hover:bg-[var(--brand-primary-hover)]
+                       focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-app)] shrink-0"
+            ) do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>New</span>
+        <% end %>
+      </div>
+
+      <% @restaurants.each do |restaurant| %>
+        <div class="p-4 flex flex-col gap-4">
+          <!-- Header row: name + status chip -->
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <%= link_to(
+                    restaurant_path(restaurant),
+                    class: "block text-sm font-semibold text-primary hover:text-[var(--brand-primary)] truncate"
+                  ) do %>
+                <%= restaurant.name %>
+              <% end %>
+
+              <div class="mt-1 text-[11px] text-tertiary font-mono break-all">
+                /<%= restaurant.slug %>
+              </div>
+            </div>
+
+            <div class="shrink-0">
+              <span class="<%= status_badge_class(restaurant) %> text-[11px]">
+                <%= Restaurant::STATUSES[restaurant.status] %>
+              </span>
+            </div>
+          </div>
+
+          <!-- Meta grid -->
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-[11px]">
+            <div class="flex flex-col">
+              <dt class="uppercase tracking-wide text-tertiary">Phone</dt>
+              <dd class="text-primary text-xs">
+                <%= restaurant.phone.presence || "—" %>
+              </dd>
+            </div>
+
+            <div class="flex flex-col">
+              <dt class="uppercase tracking-wide text-tertiary">Created</dt>
+              <dd class="text-primary text-xs">
+                <%= restaurant.created_at.strftime("%b %d, %Y") %>
+              </dd>
+            </div>
+          </dl>
+
+          <!-- Actions row -->
+          <div class="flex items-center justify-end gap-4 text-xs">
+            <%= link_to "Edit",
+                  edit_restaurant_path(restaurant),
+                  class: "font-medium text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)]"
+            %>
+
+            <%= link_to "Delete",
+                  restaurant_path(restaurant),
+                  data: { turbo_method: :delete, turbo_confirm: "Delete this restaurant?" },
+                  class: "font-medium text-red-500 hover:text-red-400"
+            %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+  <% else %>
+    <!-- EMPTY STATE -->
+    <div class="p-10 flex flex-col items-center text-center">
+      <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface-alt)] text-primary">
+        <!-- storefront icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 9.75 4.5 4.5h15L21 9.75M4.5 4.5V21h15V4.5M6.75 9.75h10.5M9 13.5h6"/>
+        </svg>
+      </div>
+
+      <h2 class="mt-4 text-base font-semibold text-primary">
+        You have no restaurants yet
+      </h2>
+
+      <p class="mt-2 text-sm text-secondary max-w-sm">
+        Add your first restaurant to start taking QR orders, tracking payouts, and managing menus in one dashboard.
+      </p>
+
+      <div class="mt-6">
+        <%= link_to(
+              new_restaurant_path,
+              class: "inline-flex items-center gap-2 rounded-md px-4 py-2 text-sm font-medium
+                       bg-[var(--brand-primary)] text-white border border-[var(--border-default)]
+                       hover:bg-[var(--brand-primary-hover)]
+                       focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)] focus:ring-offset-2 focus:ring-offset-[var(--bg-app)]"
+            ) do %>
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+          <span>Create Restaurant</span>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+
+</div>

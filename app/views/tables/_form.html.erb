@@ -1,0 +1,53 @@
+<%= form_with model: [@current_restaurant, table],
+              class: "space-y-6",
+              local: true,
+              data: { turbo: false } do |f| %>
+
+  <% if table.errors.any? %>
+    <div class="rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm">
+      <p class="font-medium text-red-700">
+        <%= pluralize(table.errors.count, "error") %> prevented this table from being saved
+      </p>
+      <ul class="mt-1 list-disc pl-5 text-red-600">
+        <% table.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <label class="ui-label">Location</label>
+    <%= f.collection_select :location_id,
+                            @current_restaurant.locations,
+                            :id,
+                            :name,
+                            { prompt: "Select location" },
+                            class: "ui-input" %>
+  </div>
+
+  <div class="ui-form-grid-2">
+    <div>
+      <label class="ui-label">Table number</label>
+      <%= f.number_field :number,
+                         class: "ui-input",
+                         placeholder: "Leave blank to auto-assign" %>
+      <p class="mt-1 text-[11px] text-secondary">
+        If empty, the next available number for this location will be used.
+      </p>
+    </div>
+
+    <div>
+      <label class="ui-label">Seating capacity</label>
+      <%= f.number_field :seating_capacity,
+                         class: "ui-input",
+                         min: 1,
+                         value: (table.seating_capacity || 2) %>
+    </div>
+  </div>
+
+  <div class="ui-form-footer">
+    <%= f.submit(table.persisted? ? "Save" : "Create", class: "ui-btn-primary") %>
+  </div>
+
+<% end %>

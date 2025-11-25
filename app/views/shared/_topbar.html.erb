@@ -1,0 +1,116 @@
+<header class="flex items-center justify-between px-4 py-3 sm:px-6 bg-white border-b border-slate-200"
+        data-controller="dashboard">
+
+  <!-- LEFT chunk: Search -->
+  <div class="flex flex-1 items-center gap-3 min-w-0">
+    <!-- (We do NOT put the burger here because for mobile we float it in the main content corner) -->
+    <div class="relative flex-1 max-w-xs">
+      <label for="global-search" class="sr-only">Search</label>
+
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+        <span class="material-symbols-rounded text-[18px] leading-none text-slate-400">search</span>
+      </div>
+
+      <input
+        type="text"
+        id="global-search"
+        class="block w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-700 placeholder-slate-400 shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/30"
+        placeholder="Search"
+      />
+    </div>
+  </div>
+
+  <!-- RIGHT chunk: bell | user -->
+  <div class="ml-4 flex items-center gap-4 shrink-0">
+    <!-- Notification bell -->
+    <button
+      class="relative rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      aria-label="Notifications"
+      type="button"
+    >
+      <span class="material-symbols-rounded text-[20px] leading-none">notifications</span>
+      <span class="absolute -top-0.5 -right-0.5 inline-block h-2 w-2 rounded-full bg-orange-500 ring-2 ring-white"></span>
+    </button>
+
+    <!-- Divider -->
+    <div class="hidden h-5 w-px bg-slate-300 sm:block"></div>
+
+    <!-- User row w/ dropdown -->
+    <div class="relative" data-dashboard-target="userMenuWrapper">
+      <button
+        type="button"
+        class="flex items-center gap-2 rounded-lg p-2 text-left hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        data-action="click->dashboard#toggleUserMenu"
+        data-dashboard-target="userButton"
+        aria-haspopup="true"
+        aria-expanded="false"
+      >
+        <%# --- Avatar (with safe variant + fallback initial) --- %>
+        <%
+          avatar_url = nil
+          if current_user&.profile&.avatar&.attached?
+            begin
+              avatar_url = url_for(
+                current_user.profile.avatar.variant(resize_to_fill: [32, 32]).processed
+              )
+            rescue => e
+              Rails.logger.warn "Avatar variant error: #{e.class} - #{e.message}"
+              avatar_url = nil
+            end
+          end
+        %>
+
+        <% if avatar_url.present? %>
+          <%= image_tag avatar_url,
+              class: "h-8 w-8 rounded-full object-cover ring-2 ring-white ring-offset-2 ring-offset-indigo-500/20",
+              alt: "User avatar" %>
+        <% else %>
+          <div class="h-8 w-8 rounded-full bg-slate-200 flex items-center justify-center text-[11px] font-semibold text-slate-700 ring-2 ring-white ring-offset-2 ring-offset-indigo-500/20">
+            <%= current_user.email.first&.upcase || "U" %>
+          </div>
+        <% end %>
+
+        <!-- Chevron only (no email text) -->
+        <span class="hidden sm:inline material-symbols-rounded text-[20px] leading-none text-slate-500">expand_more</span>
+      </button>
+
+      <!-- Dropdown menu -->
+      <div
+        class="absolute right-0 mt-2 w-56 origin-top-right rounded-xl border border-slate-200 bg-white shadow-lg ring-1 ring-black/5 z-50 hidden"
+        data-dashboard-target="userMenu"
+        role="menu"
+      >
+        <div class="py-1">
+          <div class="px-3 py-2 text-[11px] text-slate-500 border-b border-slate-100">
+            Signed in as <span class="font-medium text-slate-700"><%= current_user.email %></span>
+          </div>
+
+          <%= link_to profile_path,
+              class: "flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50",
+              role: "menuitem" do %>
+            <span class="material-symbols-rounded text-[18px]">account_circle</span>
+            My Profile
+          <% end %>
+
+          <%= link_to edit_profile_path,
+              class: "flex items-center gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50",
+              role: "menuitem" do %>
+            <span class="material-symbols-rounded text-[18px]">edit</span>
+            Edit Profile
+          <% end %>
+
+          <div class="h-px bg-slate-100 my-1"></div>
+
+          <%= link_to destroy_user_session_path,
+              data: { turbo_method: :delete, turbo_confirm: "Sign out?" },
+              class: "flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50",
+              role: "menuitem" do %>
+            <span class="material-symbols-rounded text-[18px]">logout</span>
+            Sign out
+          <% end %>
+        </div>
+      </div>
+    </div>
+    <!-- End User row w/ dropdown -->
+  </div>
+</header>

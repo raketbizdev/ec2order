@@ -1,0 +1,15 @@
+<div class="theme-light max-w-3xl mx-auto p-6">
+  <header class="mb-8">
+    <h1 class="text-primary text-xl font-semibold leading-tight mb-1">
+      <%= form_title(@table) %>
+    </h1>
+  </header>
+
+  <%= render "form", table: @table %>
+
+  <div class="mt-4">
+    <%= link_to "Back to tables",
+                restaurant_tables_path(@restaurant),
+                class: "text-[13px] font-medium text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)]" %>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<% form_block = capture do %>
+  <%= form_for(resource,
+               as: resource_name,
+               url: password_path(resource_name),
+               html: {
+                 method: :put,
+                 class: "space-y-5",
+                 data: { turbo: false }
+               }) do |f| %>
+
+    <!-- Devise error messages -->
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <!-- This is required so Devise knows which reset request this is -->
+    <%= f.hidden_field :reset_password_token %>
+
+    <!-- New password -->
+    <div>
+      <label class="block text-sm font-medium text-stone-700">
+        New password
+      </label>
+
+      <div class="mt-1">
+        <%= f.password_field :password,
+          autofocus: true,
+          autocomplete: "new-password",
+          class: "block w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-stone-800 placeholder-stone-400 shadow-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-400/40 outline-none",
+          placeholder: "Enter new password" %>
+      </div>
+
+      <% if @minimum_password_length %>
+        <p class="mt-1 text-[10px] text-stone-500">
+          Minimum <%= @minimum_password_length %> characters
+        </p>
+      <% end %>
+    </div>
+
+    <!-- Confirm password -->
+    <div>
+      <label class="block text-sm font-medium text-stone-700">
+        Confirm new password
+      </label>
+
+      <div class="mt-1">
+        <%= f.password_field :password_confirmation,
+          autocomplete: "new-password",
+          class: "block w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-stone-800 placeholder-stone-400 shadow-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-400/40 outline-none",
+          placeholder: "Re-type new password" %>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div>
+      <%= f.submit "Change my password",
+        class: "w-full rounded-xl bg-orange-500 px-4 py-2.5 text-white font-semibold shadow-md shadow-orange-500/30 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-400/50 active:bg-orange-700 transition" %>
+    </div>
+
+  <% end %>
+<% end %>
+
+<% alt_link_block = capture do %>
+  <%= link_to "Back to sign in",
+    new_session_path(resource_name),
+    class: "font-semibold text-orange-600 hover:text-orange-700 underline underline-offset-2" %>
+<% end %>
+
+<%= render "devise/shared/auth_card",
+  title:    "Change your password",
+  subtitle: "Keep your account safe. Choose a strong new password.",
+  form_block: form_block,
+  alt_link_block: alt_link_block %>

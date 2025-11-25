@@ -1,0 +1,106 @@
+<%= form_with model: [restaurant, menu_item], local: true do |f| %>
+  <div class="space-y-6">
+    <% if menu_item.errors.any? %>
+      <div class="rounded-md border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-700">
+        <p class="font-medium mb-1">
+          There were some problems with your submission.
+        </p>
+        <ul class="list-disc list-inside">
+          <% menu_item.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <!-- Menu dropdown -->
+    <div class="space-y-1">
+      <%= f.label :menu_id, "Menu", class: "block text-sm font-medium text-slate-800" %>
+      <%= f.collection_select :menu_id,
+                              menus,
+                              :id,
+                              :name,
+                              { prompt: "Select a menu" },
+                              class: "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+    </div>
+
+    <!-- Location dropdown (optional) -->
+    <div class="space-y-1">
+      <%= f.label :location_id, "Location (optional)", class: "block text-sm font-medium text-slate-800" %>
+      <%= f.collection_select :location_id,
+                              locations,
+                              :id,
+                              :name,
+                              { include_blank: "All locations" },
+                              class: "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+    </div>
+
+    <!-- Name -->
+    <div class="space-y-1">
+      <%= f.label :name, "Item name", class: "block text-sm font-medium text-slate-800" %>
+      <%= f.text_field :name,
+                       class: "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+    </div>
+
+    <!-- Description -->
+    <div class="space-y-1">
+      <%= f.label :description, class: "block text-sm font-medium text-slate-800" %>
+      <%= f.text_area :description,
+                      rows: 3,
+                      class: "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+    </div>
+
+    <!-- Price (in cents) -->
+    <div class="space-y-1">
+      <%= f.label :price_cents, "Price (in cents)", class: "block text-sm font-medium text-slate-800" %>
+      <%= f.number_field :price_cents,
+                         step: 1,
+                         min: 0,
+                         class: "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+      <p class="text-[11px] text-secondary">
+        Example. 55000 for ₱550.00
+      </p>
+    </div>
+
+    <!-- Available -->
+    <div class="flex items-center gap-2">
+      <%= f.check_box :available,
+                      class: "h-4 w-4 rounded border-slate-300 text-[var(--brand-primary)] focus:ring-[var(--brand-primary)]" %>
+      <%= f.label :available, "Available", class: "text-sm text-slate-800" %>
+    </div>
+
+    <!-- Position -->
+    <div class="space-y-1">
+      <%= f.label :position, "Display order", class: "block text-sm font-medium text-slate-800" %>
+      <%= f.number_field :position,
+                         step: 1,
+                         min: 0,
+                         class: "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+    </div>
+
+    <!-- Primary image (adjust based on how you store it) -->
+    <div class="space-y-1">
+      <%= f.label :primary_image, "Primary image", class: "block text-sm font-medium text-slate-800" %>
+      <%= f.text_field :primary_image,
+                       class: "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+    </div>
+
+    <!-- Gallery images placeholder -->
+    <!-- Adjust this if you are using ActiveStorage or another upload mechanism -->
+    <div class="space-y-1">
+      <%= f.label :gallery_images, "Gallery images", class: "block text-sm font-medium text-slate-800" %>
+      <%= f.text_field :gallery_images,
+                       multiple: true,
+                       class: "block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+      <p class="text-[11px] text-secondary">
+        Change this field type based on how you upload or store images.
+      </p>
+    </div>
+
+    <!-- Actions -->
+    <div class="flex items-center justify-end pt-4 border-t border-slate-200">
+      <%= f.submit form_title(menu_item),
+                   class: "inline-flex items-center rounded-lg px-4 py-2 text-sm font-medium bg-[var(--brand-primary)] text-white hover:bg-[var(--brand-primary-hover)] focus:outline-none focus:ring-2 focus:ring-[var(--brand-primary)]" %>
+    </div>
+  </div>
+<% end %>

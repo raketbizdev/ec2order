@@ -1,0 +1,14 @@
+<div class="theme-light max-w-3xl mx-auto p-6">
+  <header class="mb-8">
+    <h1 class="text-primary text-xl font-semibold leading-tight mb-1">
+      <%= form_title(@menu) %>
+    </h1>
+
+    <p class="text-sm text-secondary">
+      Create a menu group for <%= @current_restaurant.name %>. 
+      For example: Main Menu or Breakfast Menu.
+    </p>
+  </header>
+
+  <%= render "form", menu: @menu %>
+</div>

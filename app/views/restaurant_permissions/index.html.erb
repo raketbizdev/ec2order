@@ -1,0 +1,18 @@
+<%# app/views/restaurant_permissions/index.html.erb %>
+<h1 class="text-xl font-semibold mb-4">Permission Catalog</h1>
+
+<%= form_with url: restaurant_permissions_path(@current_restaurant), method: :post, local: true, class: "flex gap-3 mb-6" do %>
+  <input name="permission[key]" class="ui-input" placeholder="e.g., inventory:manage" required>
+  <input name="permission[label]" class="ui-input" placeholder="Inventory Manage (optional)">
+  <button class="ui-btn">Add Permission</button>
+<% end %>
+
+<ul class="space-y-1">
+  <% @permissions.each do |p| %>
+    <li class="flex items-center justify-between border rounded px-3 py-1">
+      <code><%= p.key %></code>
+      <%= button_to "Remove", restaurant_permission_path(@current_restaurant, p), method: :delete, class: "ui-link text-red-600",
+                    data: { turbo_confirm: "Remove #{p.key}?" } %>
+    </li>
+  <% end %>
+</ul>

@@ -1,0 +1,21 @@
+<div class="theme-light max-w-3xl mx-auto p-6">
+  <!-- Page header -->
+  <header class="mb-8">
+    <h1 class="text-primary text-xl font-semibold leading-tight mb-1">
+      New Restaurant
+    </h1>
+    <p class="text-secondary text-sm leading-relaxed">
+      This is what your customers will see.
+    </p>
+  </header>
+
+  <!-- Form -->
+  <%= render "form", restaurant: @restaurant %>
+
+  <!-- Footer action -->
+  <footer class="mt-10 border-t pt-4" style="border-color: var(--border-default);">
+    <%= link_to "Cancel",
+      restaurants_path,
+      class: "text-secondary text-xs hover:underline" %>
+  </footer>
+</div>

@@ -1,0 +1,230 @@
+<div class="max-w-5xl mx-auto p-6 space-y-8">
+
+  <!-- HEADER / HERO -->
+  <section class="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] overflow-hidden">
+
+    <!-- Banner area with avatar overlaid -->
+    <div class="relative">
+      <!-- Banner -->
+      <div class="w-full h-28 sm:h-32 bg-[var(--bg-surface-alt)] relative">
+        <% if @restaurant.banner.attached? %>
+          <%= image_tag @restaurant.banner,
+            class: "absolute inset-0 h-full w-full object-cover" %>
+        <% else %>
+          <div class="absolute inset-0 flex items-center justify-center text-[11px] text-secondary tracking-wide uppercase bg-[var(--bg-surface-alt)]">
+            No Banner
+          </div>
+        <% end %>
+      </div>
+
+      <!-- Avatar (absolute, anchored to bottom of banner) -->
+      <div class="absolute left-5 sm:left-6 -bottom-10 sm:-bottom-12">
+        <div class="h-20 w-20 sm:h-24 sm:w-24 rounded-full overflow-hidden border-2 border-[var(--bg-surface)] bg-[var(--bg-surface-alt)] flex items-center justify-center">
+          <% if @restaurant.logo.attached? %>
+            <%= image_tag @restaurant.logo,
+              class: "h-full w-full object-cover rounded-full" %>
+          <% else %>
+            <div class="flex h-full w-full items-center justify-center text-[11px] text-secondary leading-tight text-center px-2">
+              No Logo
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content row under banner -->
+    <div class="pt-14 sm:pt-16 px-5 pb-5 sm:px-6 sm:pb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+
+      <!-- LEFT SIDE: name / slug / meta -->
+      <div class="min-w-0 flex-1 space-y-3">
+
+        <!-- name + optional status chip row -->
+        <div class="flex flex-col sm:flex-row sm:items-center sm:flex-wrap sm:gap-2">
+          <h1 class="text-primary text-lg sm:text-xl font-semibold leading-tight truncate">
+            <%= @restaurant.name %>
+          </h1>
+
+          <!--
+          <span class="<%= status_badge_class(@restaurant) %> text-[11px] whitespace-nowrap">
+            <%= Restaurant::STATUSES[@restaurant.status] %>
+          </span>
+          -->
+        </div>
+
+        <!-- public URL / slug -->
+        <div class="text-[13px] leading-5 font-mono text-primary break-all">
+          /<%= @restaurant.slug %>
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE: actions -->
+      <div class="flex flex-row flex-wrap items-start gap-2 text-xs sm:flex-col sm:items-end sm:justify-start sm:gap-2 shrink-0">
+
+        <%= link_to edit_restaurant_path(@restaurant),
+                    class: "inline-flex items-center rounded-md border border-[var(--border-default)] bg-transparent px-3 py-1.5 font-medium text-[13px] text-primary hover:text-[var(--brand-primary)] hover:border-[var(--brand-primary)] transition-colors" do %>
+          Edit
+        <% end %>
+
+        <%= link_to restaurants_path,
+                    class: "inline-flex items-center rounded-md border border-[var(--border-default)] bg-transparent px-3 py-1.5 font-medium text-[13px] text-secondary hover:text-primary hover:border-[var(--text-primary)] transition-colors" do %>
+          All Restaurants
+        <% end %>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BODY GRID -->
+  <div class="grid gap-6 lg:grid-cols-3">
+
+    <!-- LEFT COLUMN -->
+    <div class="lg:col-span-2 space-y-6">
+
+      <!-- ABOUT CARD -->
+      <section class="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <header class="flex items-start justify-between mb-4">
+          <div>
+            <h2 class="text-primary text-sm font-semibold leading-5 flex items-center gap-2">
+              About
+              <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--brand-primary)]"></span>
+            </h2>
+            <p class="text-[12px] text-secondary leading-4 mt-1">
+              What guests see when they view you.
+            </p>
+          </div>
+        </header>
+
+        <div class="text-sm leading-relaxed text-primary whitespace-pre-line">
+          <%= @restaurant.description.presence || "No description yet." %>
+        </div>
+      </section>
+
+      <!-- CONTACT CARD -->
+      <section class="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <header class="mb-4">
+          <h2 class="text-primary text-sm font-semibold leading-5">
+            Contact
+          </h2>
+          <p class="text-[12px] text-secondary leading-4 mt-1">
+            How customers reach you.
+          </p>
+        </header>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 text-sm">
+          <div class="space-y-1">
+            <dt class="text-[11px] uppercase tracking-wide text-tertiary">
+              Phone
+            </dt>
+            <dd class="text-primary text-[13px] leading-5">
+              <%= @restaurant.phone.presence || "—" %>
+            </dd>
+          </div>
+
+          <div class="space-y-1">
+            <dt class="text-[11px] uppercase tracking-wide text-tertiary">
+              Status
+            </dt>
+            <dd class="flex items-center gap-2 text-[13px] leading-5 text-primary">
+              <%= Restaurant::STATUSES[@restaurant.status] %>
+              <span class="<%= status_badge_class(@restaurant) %> text-[10px] py-[2px] px-2">
+                <%= @restaurant.status %>
+              </span>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <!-- LOCATIONS CARD -->
+      <section class="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <header class="flex items-start justify-between mb-4">
+          <div>
+            <h2 class="text-primary text-sm font-semibold leading-5">
+              Locations
+            </h2>
+            <p class="text-[12px] text-secondary leading-4 mt-1">
+              Branches and physical locations for this restaurant.
+            </p>
+          </div>
+
+          <%= link_to "Manage locations",
+              restaurant_locations_path(@restaurant),
+              class: "inline-flex items-center rounded-md border border-[var(--border-default)] bg-transparent px-2.5 py-1 text-[11px] font-medium text-primary hover:border-[var(--brand-primary)] hover:text-[var(--brand-primary)] transition-colors" %>
+        </header>
+
+        <% if @restaurant.locations.any? %>
+          <ul class="divide-y divide-[var(--border-subtle)]">
+            <% @restaurant.locations.order(:name).each do |loc| %>
+              <li class="py-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-medium text-primary">
+                      <%= loc.name %>
+                    </span>
+                    <% if loc.code.present? %>
+                      <span class="text-[11px] font-mono text-tertiary px-1.5 py-[1px] rounded-full border border-[var(--border-subtle)]">
+                        <%= loc.code %>
+                      </span>
+                    <% end %>
+                  </div>
+                  <span class="text-[11px] px-2 py-[2px] rounded-full
+                               <%= loc.status == "active" ? "bg-emerald-500/10 text-emerald-500" : "bg-slate-500/10 text-slate-400" %>">
+                    <%= loc.status.to_s.titleize %>
+                  </span>
+                </div>
+
+                <div class="text-[12px] text-secondary">
+                  <%= [loc.address, loc.city, loc.state, loc.postal_code].compact_blank.join(", ").presence || "No address set" %>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-[13px] text-secondary">
+            No locations added yet.  
+            <%= link_to "Create your first location",
+                new_restaurant_location_path(@restaurant),
+                class: "text-[var(--brand-primary)] hover:underline font-medium" %>
+          </p>
+        <% end %>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="space-y-6">
+
+      <!-- HOURS CARD -->
+      <section class="rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)] p-5 sm:p-6">
+        <header class="mb-4">
+          <p class="text-[11px] uppercase tracking-wide text-tertiary">
+            Hours
+          </p>
+          <p class="text-primary text-sm font-semibold leading-5">
+            Open today · 11:00 AM – 10:00 PM
+          </p>
+        </header>
+
+        <dl class="text-[13px] leading-5 space-y-3 text-secondary">
+          <div class="flex justify-between">
+            <dt class="text-tertiary uppercase text-[10px] tracking-wide">Mon–Thu</dt>
+            <dd class="text-primary font-medium">11:00 AM – 10:00 PM</dd>
+          </div>
+
+          <div class="flex justify-between">
+            <dt class="text-tertiary uppercase text-[10px] tracking-wide">Fri–Sat</dt>
+            <dd class="text-primary font-medium">11:00 AM – 12:00 AM</dd>
+          </div>
+
+          <div class="flex justify-between">
+            <dt class="text-tertiary uppercase text-[10px] tracking-wide">Sun</dt>
+            <dd class="text-primary font-medium">Closed</dd>
+          </div>
+        </dl>
+
+        <p class="text-[11px] text-tertiary leading-4 mt-4">
+          You’ll be able to edit hours soon.
+        </p>
+      </section>
+
+    </div>
+  </div>
+</div>

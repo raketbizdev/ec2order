@@ -1,0 +1,41 @@
+<div class="min-h-screen flex items-center justify-center bg-orange-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="w-full max-w-md space-y-6">
+    <div class="text-center">
+      <!-- Logo / Brand -->
+      <div class="inline-flex items-center justify-center w-14 h-14">
+        <span class="text-xl font-semibold text-orange-600">EC2Order</span>
+      </div>
+
+      <h1 class="mt-6 text-2xl font-bold tracking-tight text-stone-800">
+        <%= title %>
+      </h1>
+
+      <p class="mt-2 text-sm text-stone-600">
+        <%= subtitle %>
+      </p>
+    </div>
+
+    <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl ring-1 ring-orange-200/60 p-6 space-y-6">
+      <%= form_block %>
+    </div>
+
+    <div class="text-center text-xs text-stone-500">
+      By continuing, you agree to our
+      <a href="#" class="text-orange-600 hover:text-orange-700 font-medium underline underline-offset-2">
+        Terms
+      </a>
+      and
+      <a href="#" class="text-orange-600 hover:text-orange-700 font-medium underline underline-offset-2">
+        Privacy Policy
+      </a>.
+    </div>
+
+    <div class="text-center text-sm text-stone-700">
+      <%= alt_link_block %>
+    </div>
+
+    <p class="text-center text-[10px] text-stone-400">
+      EC2Order • Order fast. Eat happy.
+    </p>
+  </div>
+</div>

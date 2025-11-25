@@ -1,0 +1,327 @@
+/* === DARK THEME ROOT (dashboard pages) === */
+:root {
+  /* DARK THEME TOKENS */
+  --bg-app:        #0f172a;
+  --bg-surface:    #1e2535;
+  --bg-surface-alt:#2a3247;
+
+  --border-default: rgba(255,255,255,0.08);
+
+  /* 👇 this is the important part */
+  --text-primary:   #ffffff;   /* white on dark */
+  --text-secondary: #94a3b8;   /* slate-400ish */
+  --text-tertiary:  #64748b;   /* slate-500/600ish */
+
+  --brand-primary:       #4f46e5;
+  --brand-primary-hover: #6366f1;
+}
+
+/* === LIGHT THEME NAMESPACE (for clean forms like screenshot) === */
+/* You wrap the form in <div class="theme-light"> ... </div> */
+.theme-light {
+  /* LIGHT THEME TOKENS */
+  --bg-app:        #ffffff;
+  --bg-surface:    #ffffff;
+  --bg-surface-alt:#f9fafb;
+
+  --border-default: #d1d5db;
+
+  /* 👇 now primary text becomes near-black on light */
+  --text-primary:   #111827; /* gray-900 */
+  --text-secondary: #6b7280; /* gray-500 */
+  --text-tertiary:  #9ca3af; /* gray-400 */
+
+  --brand-primary:       #111827;
+  --brand-primary-hover: #1f2937;
+}
+
+/* Section wrapper: title + description block */
+.ui-section-header {
+  margin-bottom: 1.5rem; /* mb-6 */
+}
+.ui-section-title {
+  color: var(--brand-primary);
+  font-size: 1rem;        /* text-base */
+  line-height: 1.5rem;
+  font-weight: 600;       /* font-semibold */
+  margin: 0 0 0.25rem 0;  /* mb-1 */
+}
+.ui-section-desc {
+  color: var(--text-secondary);
+  font-size: 0.875rem;    /* text-sm */
+  line-height: 1.25rem;
+  margin: 0;
+}
+
+/* Form grid helpers */
+.ui-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .ui-form-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ui-form-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .ui-form-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Label */
+.ui-label {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.875rem;    /* text-sm */
+  line-height: 1.25rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;  /* mb-2 */
+}
+
+/* Input / select / textarea */
+.ui-input,
+.ui-select,
+.ui-textarea {
+  display: block;
+  width: 100%;
+  border-radius: 0.375rem;      /* rounded-md */
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.875rem;          /* text-sm */
+  line-height: 1.25rem;
+  padding: 0.5rem 0.75rem;      /* py-2 px-3 */
+  outline: none;
+}
+
+.ui-input::placeholder,
+.ui-textarea::placeholder {
+  color: var(--text-tertiary);
+  opacity: 1;
+}
+
+.ui-input:focus,
+.ui-select:focus,
+.ui-textarea:focus {
+  border-color: var(--text-primary);      /* subtle, not neon */
+  box-shadow: 0 0 0 3px rgba(0,0,0,0.03); /* ultra-soft ring, light mode; no glow in dark */
+}
+
+/* in dark mode we don't really want box-shadow ring; override via body:not(.theme-light) */
+body:not(.theme-light) .ui-input:focus,
+body:not(.theme-light) .ui-select:focus,
+body:not(.theme-light) .ui-textarea:focus {
+  box-shadow: none;
+  border-color: var(--brand-primary);
+}
+
+/* Helper / description under a field */
+.ui-hint {
+  color: var(--text-secondary);
+  font-size: 0.75rem;     /* text-xs */
+  line-height: 1rem;
+  margin-top: 0.5rem;     /* mt-2 */
+}
+
+/* Error block */
+.ui-error-box {
+  border-radius: 0.5rem;
+  border: 1px solid rgba(239,68,68,0.4); /* red-500-ish */
+  background-color: rgba(239,68,68,0.08);
+  color: #ef4444;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  padding: 1rem; /* p-4 */
+}
+.ui-error-box-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Submit row */
+.ui-form-footer {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-default);
+}
+
+/* Primary button in light minimal mode */
+.ui-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-default);
+  background-color: var(--text-primary);    /* dark text color as bg for contrast */
+  color: var(--bg-surface);                 /* flip: light surface text color */
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+.theme-light .ui-btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+  color: #fff;
+  border-color: transparent;
+}
+
+.text-on-dark {
+  color: #fff !important;
+}
+
+.text-on-light {
+  color: #111827 !important; /* gray-900 */
+}
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-tertiary  { color: var(--text-tertiary); }
+.text-on-dark   { color: #fff !important; }
+.text-on-light  { color: #111827 !important; }
+
+/* Section headers */
+.ui-section-header {
+  display: grid;
+  row-gap: 0.25rem;
+}
+.ui-section-title {
+  color: var(--text-primary);
+  font-size: 0.875rem;      /* text-sm */
+  font-weight: 600;
+  line-height: 1.25rem;
+}
+.ui-section-desc {
+  color: var(--text-secondary);
+  font-size: 0.75rem;       /* text-xs */
+  line-height: 1rem;
+}
+
+/* Grid for 2-up form rows on desktop */
+.ui-form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+@media (min-width: 640px) {
+  .ui-form-grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Label / hint */
+.ui-label {
+  display: block;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  margin-bottom: 0.25rem;
+}
+.ui-hint {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  margin-top: 0.5rem;
+}
+
+/* Inputs */
+.ui-input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  padding: 0.5rem 0.75rem;
+  outline: none;
+}
+.ui-input:focus {
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 2px var(--brand-primary);
+}
+
+/* textarea shares same style */
+.ui-textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+/* select should look like input */
+.ui-select {
+  appearance: none;
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 0.75rem 0.75rem;
+  /* optional: custom caret could go here later */
+}
+
+/* error box */
+.ui-error-box {
+  border-radius: 0.5rem;
+  border: 1px solid rgba(239,68,68,0.4);
+  background-color: rgba(239,68,68,0.08);
+  color: #fecaca;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  padding: 1rem;
+}
+.ui-error-box-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+/* footer submit row */
+.ui-form-footer {
+  border-top: 1px solid var(--border-default);
+  padding-top: 1rem;
+  display: flex;
+  justify-content: flex-start;
+}
+.ui-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.5rem;
+  border: 1px solid var(--brand-primary);
+  background-color: var(--brand-primary);
+  color: #fff;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+}
+.ui-btn-primary:hover {
+  background-color: var(--brand-primary-hover);
+  border-color: var(--brand-primary-hover);
+}
+
+/* upload button style (replaces ugly default file field) */
+.ui-btn-upload {
+  width: 100%;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.8125rem; /* ~13px */
+  line-height: 1.25rem;
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+}
+.ui-btn-upload:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+.ui-btn-upload:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--brand-primary);
+}

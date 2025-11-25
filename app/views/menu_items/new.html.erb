@@ -1,0 +1,23 @@
+<div class="theme-light max-w-3xl mx-auto p-6">
+  <header class="mb-8">
+    <h1 class="text-primary text-xl font-semibold leading-tight mb-1">
+      <%= form_title(@menu_item) %>
+    </h1>
+
+    <p class="text-[13px] text-secondary">
+      Add a new item for <span class="font-medium"><%= @current_restaurant.name %></span>.
+    </p>
+  </header>
+
+  <%= render "form",
+             menu_item: @menu_item,
+             restaurant: @current_restaurant,
+             menus: @menus,
+             locations: @locations %>
+
+  <div class="mt-4">
+    <%= link_to "Back to menu items",
+                restaurant_menu_items_path(@current_restaurant),
+                class: "text-[13px] font-medium text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)]" %>
+  </div>
+</div>

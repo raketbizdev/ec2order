@@ -1,0 +1,208 @@
+<%# app/views/tables/show.html.erb %>
+<div class="max-w-6xl mx-auto p-6 space-y-6">
+  <!-- Page header -->
+  <header>
+    <h1 class="text-primary text-xl font-semibold leading-tight mb-1">
+      Table <%= @table.number %>
+    </h1>
+    <p class="text-sm text-secondary">
+      <span class="font-medium"><%= @restaurant.name %></span>
+      ·
+      <span><%= @table.location&.name || "No location" %></span>
+    </p>
+  </header>
+
+  <!-- Main card -->
+  <section class="rounded-3xl border border-[var(--border-default)] bg-[var(--bg-surface)] px-6 py-6 md:px-8 md:py-7">
+    <div class="grid gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-start">
+      <!-- LEFT: table meta -->
+      <div class="space-y-4 text-sm">
+        <div>
+          <h2 class="text-[15px] font-semibold text-primary mb-1">
+            Table details
+          </h2>
+          <p class="text-secondary text-xs">
+            What guests and staff should know about this table.
+          </p>
+        </div>
+
+        <dl class="space-y-2">
+          <div>
+            <dt class="text-[11px] uppercase tracking-wide text-tertiary">Location</dt>
+            <dd class="text-primary">
+              <%= @table.location&.name || "None" %>
+            </dd>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <dt class="text-[11px] uppercase tracking-wide text-tertiary">Table number</dt>
+              <dd class="text-primary">
+                <%= @table.number %>
+              </dd>
+            </div>
+            <div>
+              <dt class="text-[11px] uppercase tracking-wide text-tertiary">Seating</dt>
+              <dd class="text-primary">
+                <%= @table.seating_capacity %> seats
+              </dd>
+            </div>
+          </div>
+
+          <div>
+            <dt class="text-[11px] uppercase tracking-wide text-tertiary">QR payload</dt>
+            <dd class="font-mono text-[11px] text-secondary break-all">
+              <%= @table.qr_code.presence || "None" %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-[11px] uppercase tracking-wide text-tertiary">QR link</dt>
+            <dd class="font-mono text-[11px] text-[var(--brand-primary)] break-all">
+              <%= @qr_link %>
+            </dd>
+          </div>
+
+          <div>
+            <dt class="text-[11px] uppercase tracking-wide text-tertiary">Created</dt>
+            <dd class="text-primary text-xs">
+              <%= @table.created_at.strftime("%b %d, %Y") %>
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- RIGHT: QR preview card -->
+      <div class="rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface-alt)] px-4 py-4 flex flex-col items-center gap-4">
+        <div class="w-full flex items-center justify-between mb-1">
+          <div>
+            <p class="text-[11px] uppercase tracking-wide text-tertiary font-medium">
+              Table QR code
+            </p>
+            <p class="text-[11px] text-secondary">
+              Scan to open this table ordering page.
+            </p>
+          </div>
+        </div>
+
+        <% if @qr_link.present? %>
+          <% qrcode  = RQRCode::QRCode.new(@qr_link) %>
+          <%# offset adds quiet zone so the QR never touches the edges %>
+          <% svg_raw = qrcode.as_svg(module_size: 8, offset: 10, standalone: true) %>
+
+          <!-- QR preview (natural SVG size, responsive) -->
+          <div class="mt-1 rounded-2xl bg-white p-4 shadow-sm flex items-center justify-center">
+            <div
+              id="qr-wrapper"
+              class="inline-block max-w-full"
+            >
+              <%= raw svg_raw %>
+            </div>
+          </div>
+
+          <!-- Actions under QR -->
+          <div class="w-full mt-4 flex flex-wrap gap-3">
+            <button
+              type="button"
+              id="download-qr-btn"
+              class="ui-btn-primary inline-flex items-center gap-2 text-sm"
+            >
+              Download QR
+              <svg class="w-4 h-4" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                   width="24" height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              id="copy-link-btn"
+              class="ui-btn-ghost inline-flex items-center gap-2 text-xs"
+              data-link="<%= @qr_link %>"
+            >
+              <span class="material-symbols-rounded text-[16px] leading-none">content_copy</span>
+              Copy link
+            </button>
+          </div>
+        <% else %>
+          <p class="text-xs text-secondary">
+            QR code will appear here once a link is available.
+          </p>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Bottom actions -->
+    <div class="mt-6 flex items-center justify-between text-[13px]">
+      <div class="space-x-3">
+        <%= link_to "Back to tables",
+                    restaurant_tables_path(@restaurant),
+                    class: "font-medium text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)]" %>
+
+        <%= link_to "Edit",
+                    edit_restaurant_table_path(@restaurant, @table),
+                    class: "font-medium text-[var(--brand-primary)] hover:text-[var(--brand-primary-hover)]" %>
+      </div>
+
+      <%= link_to "Delete",
+                  restaurant_table_path(@restaurant, @table),
+                  data: { turbo_method: :delete, turbo_confirm: "Delete this table?" },
+                  class: "font-medium text-red-500 hover:text-red-400" %>
+    </div>
+  </section>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const downloadBtn = document.getElementById("download-qr-btn");
+    const wrapper     = document.getElementById("qr-wrapper");
+    const copyBtn     = document.getElementById("copy-link-btn");
+
+    // Download 500x500 PNG generated from the SVG
+    if (downloadBtn && wrapper) {
+      downloadBtn.addEventListener("click", function () {
+        const svg = wrapper.querySelector("svg");
+        if (!svg) return;
+
+        const serializer = new XMLSerializer();
+        const svgString  = serializer.serializeToString(svg);
+
+        const canvas = document.createElement("canvas");
+        const size   = 500;   // exported PNG size
+        canvas.width = size;
+        canvas.height = size;
+        const ctx    = canvas.getContext("2d");
+
+        const img  = new Image();
+        const blob = new Blob([svgString], { type: "image/svg+xml;charset=utf-8" });
+        const url  = URL.createObjectURL(blob);
+
+        img.onload = function () {
+          ctx.clearRect(0, 0, size, size);
+          ctx.drawImage(img, 0, 0, size, size);
+          URL.revokeObjectURL(url);
+
+          const pngData = canvas.toDataURL("image/png");
+          const a = document.createElement("a");
+          a.href = pngData;
+          a.download = "table-<%= @table.number %>-qr.png";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        };
+
+        img.src = url;
+      });
+    }
+
+    // Copy QR link to clipboard
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        const link = copyBtn.getAttribute("data-link");
+        if (!navigator.clipboard || !link) return;
+        navigator.clipboard.writeText(link);
+      });
+    }
+  });
+</script>

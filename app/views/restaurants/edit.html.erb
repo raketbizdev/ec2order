@@ -1,0 +1,26 @@
+<div class="theme-light max-w-3xl mx-auto p-6">
+  <!-- Page header -->
+  <header class="mb-8">
+    <h1 class="text-primary text-xl font-semibold leading-tight mb-1">
+      Edit Restaurant
+    </h1>
+    <p class="text-secondary text-sm leading-relaxed">
+      Update basic restaurant info.
+    </p>
+  </header>
+
+  <!-- Form -->
+  <%= render "form", restaurant: @restaurant %>
+
+  <!-- Footer actions -->
+  <footer class="mt-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t pt-4" style="border-color: var(--border-default);">
+    <%= link_to "Back",
+      restaurant_path(@restaurant),
+      class: "text-secondary text-xs hover:underline" %>
+
+    <%= link_to "Delete restaurant",
+      restaurant_path(@restaurant),
+      data: { turbo_method: :delete, turbo_confirm: "Delete this restaurant?" },
+      class: "text-xs font-medium text-red-600 hover:text-red-700" %>
+  </footer>
+</div>

@@ -1,0 +1,83 @@
+<% form_block = capture do %>
+  <%= form_for(
+        resource,
+        as: resource_name,
+        url: session_path(resource_name),
+        html: {
+          class: "space-y-5",
+          data: { turbo: false }
+        }
+      ) do |f| %>
+
+    <!-- Error messages -->
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <!-- Email -->
+    <div>
+      <label class="block text-sm font-medium text-stone-700">
+        Email
+      </label>
+      <div class="mt-1">
+        <%= f.email_field :email,
+          autofocus: true,
+          autocomplete: "email",
+          class: "block w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-stone-800 placeholder-stone-400 shadow-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-400/40 outline-none"
+        %>
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div>
+      <div class="flex items-center justify-between">
+        <label class="block text-sm font-medium text-stone-700">
+          Password
+        </label>
+
+        <% if devise_mapping.recoverable? %>
+          <%= link_to "Forgot?",
+            new_password_path(resource_name),
+            class: "text-xs font-medium text-orange-600 hover:text-orange-700 underline underline-offset-2" %>
+        <% end %>
+      </div>
+
+      <div class="mt-1">
+        <%= f.password_field :password,
+          autocomplete: "current-password",
+          class: "block w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-stone-800 placeholder-stone-400 shadow-sm focus:border-orange-500 focus:ring-2 focus:ring-orange-400/40 outline-none"
+        %>
+      </div>
+    </div>
+
+    <!-- Remember me -->
+    <% if devise_mapping.rememberable? %>
+      <div class="flex items-center">
+        <%= f.check_box :remember_me,
+          class: "h-4 w-4 rounded border-stone-300 text-orange-600 focus:ring-orange-500" %>
+        <label class="ml-2 block text-xs text-stone-600">
+          Keep me signed in
+        </label>
+      </div>
+    <% end %>
+
+    <!-- Submit -->
+    <div>
+      <%= f.submit "Sign in",
+        class: "w-full rounded-xl bg-orange-500 px-4 py-2.5 text-white font-semibold shadow-md shadow-orange-500/30 hover:bg-orange-600 focus:outline-none focus:ring-2 focus:ring-orange-400/50 active:bg-orange-700 transition" %>
+    </div>
+  <% end %>
+<% end %>
+
+<% alt_link_block = capture do %>
+  <% if devise_mapping.registerable? %>
+    <span class="text-stone-600">New here?</span>
+    <%= link_to "Create an account",
+      new_registration_path(resource_name),
+      class: "font-semibold text-orange-600 hover:text-orange-700 underline underline-offset-2" %>
+  <% end %>
+<% end %>
+
+<%= render "devise/shared/auth_card",
+  title:    "Sign in to your restaurant",
+  subtitle: "Manage tables, track orders, get paid. All in one dashboard.",
+  form_block: form_block,
+  alt_link_block: alt_link_block %>
