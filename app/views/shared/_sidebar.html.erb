@@ -65,56 +65,54 @@
         </li>
 
         <!-- Locations -->
-  <!-- Locations -->
-  <li>
-    <% if current_restaurant %>
-      <%= link_to restaurant_locations_path(current_restaurant),
-        class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
-                text-slate-300 hover:bg-white/5 hover:text-white 
-                hover:ring-1 hover:ring-white/10" do %>
-        <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
-          location_on
-        </span>
-        <span>Locations</span>
-      <% end %>
-    <% else %>
-      <%= link_to restaurants_path,
-        class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
-                text-slate-300 hover:bg-white/5 hover:text-white 
-                hover:ring-1 hover:ring-white/10",
-        title: "Select a restaurant first" do %>
-        <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">location_on</span>
-        <span>Locations</span>
-      <% end %>
-    <% end %>
-  </li>
-  <!-- Tables -->
-  <!-- Tables -->
-<li>
-  <% if current_restaurant %>
-    <%= link_to restaurant_tables_path(current_restaurant),
-      class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
-              text-slate-300 hover:bg-white/5 hover:text-white 
-              hover:ring-1 hover:ring-white/10" do %>
-      <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
-        table_restaurant
-      </span>
-      <span>Tables</span>
-    <% end %>
-  <% else %>
-    <%= link_to restaurants_path,
-      class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
-              text-slate-300 hover:bg-white/5 hover:text-white 
-              hover:ring-1 hover:ring-white/10",
-      title: "Select a restaurant first" do %>
-      <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
-        table_restaurant
-      </span>
-      <span>Tables</span>
-    <% end %>
-  <% end %>
-</li>
+        <li>
+          <% if current_restaurant %>
+            <%= link_to restaurant_locations_path(current_restaurant),
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
+                      text-slate-300 hover:bg-white/5 hover:text-white 
+                      hover:ring-1 hover:ring-white/10" do %>
+              <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
+                location_on
+              </span>
+              <span>Locations</span>
+            <% end %>
+          <% else %>
+            <%= link_to restaurants_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
+                      text-slate-300 hover:bg-white/5 hover:text-white 
+                      hover:ring-1 hover:ring-white/10",
+              title: "Select a restaurant first" do %>
+              <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">location_on</span>
+              <span>Locations</span>
+            <% end %>
+          <% end %>
+        </li>
 
+        <!-- Tables -->
+        <li>
+          <% if current_restaurant %>
+            <%= link_to restaurant_tables_path(current_restaurant),
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
+                      text-slate-300 hover:bg-white/5 hover:text-white 
+                      hover:ring-1 hover:ring-white/10" do %>
+              <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
+                table_restaurant
+              </span>
+              <span>Tables</span>
+            <% end %>
+          <% else %>
+            <%= link_to restaurants_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium 
+                      text-slate-300 hover:bg-white/5 hover:text-white 
+                      hover:ring-1 hover:ring-white/10",
+              title: "Select a restaurant first" do %>
+              <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">
+                table_restaurant
+              </span>
+              <span>Tables</span>
+            <% end %>
+          <% end %>
+        </li>
       </ul>
     </div>
 
@@ -125,20 +123,37 @@
       <ul class="space-y-1">
         <!-- Menu -->
         <li>
-          <%= link_to restaurant_menus_path(@current_restaurant),
-            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
-            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">restaurant_menu</span>
-            <span>Menu</span>
+          <% if current_restaurant %>
+            <%= link_to menus_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+              <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">restaurant_menu</span>
+              <span>Menu</span>
+            <% end %>
+          <% else %>
+            <%= link_to restaurants_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10",
+              title: "Select a restaurant first" do %>
+              <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">restaurant_menu</span>
+              <span>Menu</span>
+            <% end %>
           <% end %>
         </li>
 
-
         <!-- Menu Items -->
         <li>
-          <%= link_to restaurant_menu_items_path(@current_restaurant),
-            class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
-            <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">fastfood</span>
-            <span>Menu Items</span>
+          <% if current_restaurant %>
+            <%= link_to menu_items_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10" do %>
+              <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">fastfood</span>
+              <span>Menu Items</span>
+            <% end %>
+          <% else %>
+            <%= link_to restaurants_path,
+              class: "flex items-center gap-3 rounded-lg px-3 py-2 font-medium text-slate-300 hover:bg-white/5 hover:text-white hover:ring-1 hover:ring-white/10",
+              title: "Select a restaurant first" do %>
+              <span class="material-symbols-rounded text-slate-400 text-[20px] leading-none">fastfood</span>
+              <span>Menu Items</span>
+            <% end %>
           <% end %>
         </li>
 

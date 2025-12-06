@@ -1,5 +1,6 @@
 class MenusController < ApplicationController
-  before_action :set_restaurant
+  before_action :authenticate_user!
+  before_action :set_current_restaurant!
   before_action :require_owner!
   before_action :set_menu, only: %i[edit update destroy]
   before_action :set_form_collections, only: %i[new edit]
@@ -18,8 +19,7 @@ class MenusController < ApplicationController
     @menu = @current_restaurant.menus.build(menu_params)
 
     if @menu.save
-      redirect_to restaurant_menus_path(@current_restaurant),
-                  notice: "Menu created."
+      redirect_to menus_path, notice: "Menu created."
     else
       set_form_collections
       render :new, status: :unprocessable_entity
@@ -30,8 +30,7 @@ class MenusController < ApplicationController
 
   def update
     if @menu.update(menu_params)
-      redirect_to restaurant_menus_path(@current_restaurant),
-                  notice: "Menu updated."
+      redirect_to menus_path, notice: "Menu updated."
     else
       set_form_collections
       render :edit, status: :unprocessable_entity
@@ -40,13 +39,12 @@ class MenusController < ApplicationController
 
   def destroy
     @menu.destroy
-    redirect_to restaurant_menus_path(@current_restaurant),
-                notice: "Menu deleted."
+    redirect_to menus_path, notice: "Menu deleted."
   end
 
   private
 
-  def set_restaurant
+  def set_current_restaurant!
     @current_restaurant = current_restaurant
     redirect_to restaurants_path,
                 alert: "Select a restaurant first." unless @current_restaurant
