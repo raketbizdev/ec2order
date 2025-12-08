@@ -38,7 +38,7 @@ gem "bootsnap", require: false
 gem "devise"
 # authorization helpers (we'll use Pundit style logic later)
 gem "pundit"
-gem "friendly_id", "~> 5.5"
+gem "friendly_id", "~> 5.6"
 gem "rolify"
 gem "cancancan"
 gem "image_processing", "~> 1.12"
