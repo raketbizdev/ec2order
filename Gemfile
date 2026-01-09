@@ -42,7 +42,7 @@ gem "friendly_id", "~> 5.5"
 gem "rolify"
 gem "cancancan"
 gem "image_processing", "~> 1.12"
-gem "rqrcode", "~> 3.1"
+gem "rqrcode", "~> 3.2"
 gem "rqrcode_svg"
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
